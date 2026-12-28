@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram bot, landing sahifa va sayt yasaymiz</title>
+<meta name="claude:search" content="Telegram bot, landing sahifa va sayt yasab beradigan xizmatning o’zbekcha landing sahifasi. Odam jonli botga buyurtma berib ko’radi, xizmat va qo’shimchalarni tanlab narxni hisoblaydi. Qora fon, olov rangli yorug’ halqa. Narxlar namuna.">
+<meta name="description" content="Siz uxlaganda ham buyurtma oladigan Telegram bot, landing sahifa va saytlar. Botni shu sahifada sinab ko’ring, narxini hisoblang.">
+<link rel="canonical" href="https://usmon.uz/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://usmon.uz/">
+<meta property="og:title" content="USMON.UZ: Siz uxlaganda ham buyurtma oladi">
+<meta property="og:description" content="Telegram bot, landing sahifa va saytlar. Botni shu sahifada sinab ko’ring, narxini hisoblang.">
+<meta property="og:image" content="https://usmon.uz/rasm/ulashish.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080b'/%3E%3Cpath d='M5 23a11 11 0 0 1 22 0' fill='none' stroke='%23ff6a26' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#narx">Narxlarga o’tish</a>
+<div class="kursor" id="kursor" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="#bosh"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M3 19a14 14 0 0 1 28 0"/></svg><span data-brend></span></a>
+  <nav aria-label="Asosiy"><a href="#bot">Jonli bot</a><a href="#xizmat">Xizmatlar</a><a href="#ishlar">Ishlar</a><a href="#narx">Narx</a></nav>
+  <a class="btn kichik" href="#narx">Loyihani boshlash</a>
+</header>
+
+<main>
+  <section class="bosh" id="bosh">
+    <h1>Siz uxlaganda ham buyurtma oladi</h1>
+    <p>Telegram bot, landing sahifa va saytlar yasaymiz. Mijoz tanlaydi, buyurtma beradi, sizga tayyor xabar keladi.</p>
+    <div class="amal"><a class="btn" href="#narx">Narxini hisoblash</a><a class="btn xira" href="#bot">Botni sinab ko’rish</a></div>
+    <canvas class="halqa" id="tong" aria-hidden="true"></canvas>
+    <div class="ufq" id="ufq"></div>
+  </section>
+
+  <section class="oyna" id="bot" aria-label="Jonli bot namunasi">
+    <div class="oyna-bosh"><b>Hozir soat 03:14. Do’kon egasi uxlayapti.</b><span>Mijoz siz bo’lasiz: pastdagi tugmalarni bosing</span></div>
+    <div class="oyna-ichi">
+      <div class="chat">
+        <div class="chat-bosh"><i>N</i><p><b>Nonushta bot</b><span>bot</span></p></div>
+        <div class="xabarlar" id="xabarlar" aria-live="polite"></div>
+        <div class="tugmalar" id="tugmalar"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-bosh"><h2>Egasining ekrani</h2><p id="uyqu">Tinch. Yangi buyurtma kutilyapti</p></div>
+        <div class="tushum"><span>Tundagi tushum</span><strong id="tushum">0 so’m</strong></div>
+        <ul id="buyurtmalar"></ul>
+        <p class="izoh">Namuna: nonushta do’koni, mahsulot va narxlar o’ylab topilgan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="xizmat" id="xizmat">
+    <h2>Uch xil ish, bitta maqsad: buyurtma</h2>
+    <div class="bento">
+      <article class="nurli b-bot">
+        <div class="voronka" aria-hidden="true"><svg viewBox="0 0 320 300" preserveAspectRatio="none"><defs><linearGradient id="v" x2="0" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset="1" stop-color="#e23c0a"/></linearGradient></defs><path d="M22 0H298C290 110 196 130 192 300H128C124 130 30 110 22 0z" fill="url(#v)"/><g class="oqim" fill="none" stroke="#ffd0a0" stroke-width="2"><path d="M60 0C70 110 142 140 143 300"/><path d="M112 0C116 120 154 150 154 300"/><path d="M208 0C204 120 166 150 166 300"/><path d="M260 0C250 110 178 140 177 300"/></g></svg><i><svg viewBox="0 0 48 48"><path d="M42 7L5 21.5l11.5 4L34 14 21 28.5l-.5 11 6.5-7 9.5 7z"/></svg></i></div>
+        <h3>Telegram bot</h3><p>Yuzta savol, bitta bot. Mijoz kutib qolmaydi, siz esa faqat tayyor buyurtmani ko’rasiz.</p>
+      </article>
+      <article class="nurli b-land">
+        <div><h3>Landing sahifa</h3><p>Reklamadan kelgan odam bitta sahifada tushunadi, ishonadi va tugmani bosadi.</p></div>
+        <div class="varaq" aria-hidden="true"><div class="varaq-ichi"><u></u><s></s><s class="q"></s><em></em><div></div><s></s><s class="q"></s><div class="ik"><b></b><b></b></div><u class="o"></u><s></s><em></em></div></div>
+      </article>
+      <article class="nurli b-sayt">
+        <div class="oynalar" aria-hidden="true"><i></i><i></i><i><u></u><u></u><u></u></i></div>
+        <h3>To’liq sayt</h3><p>Katalog, xarita, bir necha sahifa. Google va xaritadan qidirganlar sizni topadi.</p>
+      </article>
+      <article class="nurli b-biz">
+        <h3>Shablon emas</h3><p>Har bir ishga alohida g’oya o’ylaymiz. Pastda uchta namunani ochib ko’ring.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ishlar" id="ishlar">
+    <h2>Har biri boshqa dunyo</h2>
+    <p class="kirish">Bular namuna loyihalar. Ochib, ichida bosib ko’ring.</p>
+    <div id="ishlarR"></div>
+  </section>
+
+  <section class="narx" id="narx">
+    <h2>Loyihangizni yig’ing</h2>
+    <p class="kirish">Kerakligini belgilang, narx va muddat darhol chiqadi.</p>
+    <form id="forma">
+      <fieldset class="rejalar"><legend class="yashirin">Xizmat</legend><div id="rejalar"></div></fieldset>
+      <div class="ikki">
+        <fieldset><legend>Qo’shimcha</legend><div id="qosh"></div></fieldset>
+        <div class="hisob nurli">
+          <p id="tanlandi"></p>
+          <p class="jami"><strong id="jami"></strong><span id="kun"></span></p>
+          <label for="nima">Biznesingiz nima bilan shug’ullanadi?</label>
+          <input id="nima" name="nima" maxlength="80" autocomplete="off" placeholder="Masalan: gul do’koni, Chilonzorda">
+          <p class="alohida" id="alohida"></p>
+          <a class="btn" id="yubor" target="_blank" rel="noopener">Telegramga yuborish</a>
+          <p class="mayda">Tayyor xabar ochiladi, yuborishni o’zingiz bosasiz. Narx va muddat yozishmada tasdiqlanadi.</p>
+          <div id="natija" role="status"></div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="tartib">
+    <h2>Yozganingizdan ishga tushguncha</h2>
+    <ol id="tartib"></ol>
+  </section>
+
+  <section class="savol">
+    <h2>Savollar</h2>
+    <div id="savollar"></div>
+  </section>
+
+  <section class="oxir">
+    <canvas class="halqa" id="quyosh" aria-hidden="true"></canvas>
+    <div>
+      <h2>Bugun kechasi kim javob beradi?</h2>
+      <a class="btn" href="#narx">Loyihani boshlash</a>
+    </div>
+  </section>
+</main>
+
+<dialog id="korish" aria-labelledby="korishNom">
+  <div class="korish-ichi">
+    <div class="korish-bosh"><b id="korishNom"></b><a class="btn kichik" href="#narx">Menga ham kerak</a><button type="button" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <iframe></iframe>
+  </div>
+</dialog>
+
+<footer><span data-brend></span><span class="aloqa"><a data-tg target="_blank" rel="noopener"></a><a data-tel></a></span><span id="namuna" hidden>Namuna: brend, narx, muddat va Telegram haqiqiy emas.</span></footer>
+
+<script src="malumot.js"></script>
+<script src="halqa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

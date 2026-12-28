@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oshxona menyusi, narxlari va manzili</title>
+<meta name="description" content="Osh, tandir somsa, lag’mon, shashlik: to’liq menyu, narxlar, qaysi taom qachon tayyor bo’lishi va oshxonaga yo’l.">
+<meta name="theme-color" content="#f2f1ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menyu">Menyuga o’tish</a>
+
+<header class="top">
+  <a class="logo" href="#hozir" data-nom></a>
+  <nav aria-label="Asosiy">
+    <a href="#menyu">Menyu</a>
+    <a href="#dasturxon">Dasturxon</a>
+    <a href="#manzil">Manzil</a>
+  </nav>
+  <a class="top-tel" data-tel><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span data-teltext></span></a>
+</header>
+
+<main>
+  <section class="hozir" id="hozir">
+    <img class="masalliq m-kokpiyoz" data-chuq="0.9" data-burch="-12" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/CSA-Red-Spring-Onions.jpg/960px-CSA-Red-Spring-Onions.jpg" alt="">
+    <img class="masalliq m-pomidor" data-chuq="1.1" data-burch="8" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg" alt="">
+    <img class="masalliq m-sarimsoq" data-chuq="1.5" data-burch="-6" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Opened_garlic_bulb_with_garlic_clove.jpg/960px-Opened_garlic_bulb_with_garlic_clove.jpg" alt="">
+    <img class="masalliq m-piyoz" data-chuq="1.3" data-burch="20" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Red_onion_cross_section_03.jpg/500px-Red_onion_cross_section_03.jpg" alt="">
+    <div class="hozir-matn">
+      <p class="holat" id="holat"></p>
+      <h1 id="sarlavha"></h1>
+      <p class="hozir-narx" id="hozirNarx"></p>
+      <p class="hozir-izoh" id="hozirIzoh"></p>
+      <div class="yol">
+        <a class="btn asosiy" data-google target="_blank" rel="noopener">Google Maps’da yo’l</a>
+        <a class="btn hoshiya" data-yandex target="_blank" rel="noopener">Yandex’da yo’l</a>
+      </div>
+      <p class="qayer" data-qayer></p>
+    </div>
+    <div class="hozir-rasm">
+      <div class="katta-likop" id="hozirRasm" data-chuq="-.35"></div>
+      <div class="kichik-likop" id="yonLikop" data-chuq=".5"></div>
+    </div>
+  </section>
+
+  <section class="jadval" id="jadval">
+      <div class="jadval-bosh">
+        <h2>Qachon kelsangiz, nima tayyor?</h2>
+        <p class="surish" id="surish">Vaqtni chapga yoki o&rsquo;ngga suring</p>
+        <button class="matnli" id="hozirga" hidden>Hozirgi vaqtga qaytish</button>
+      </div>
+      <div class="chizma" id="chizma">
+        <div class="yollar" id="yollar"></div>
+        <div class="igna" id="igna" aria-hidden="true"><span id="ignaVaqt"></span></div>
+        <input type="range" id="surgich" step="0.25" aria-label="Kelish vaqtini tanlang">
+      </div>
+      <div class="soatlar" id="soatlar" aria-hidden="true"></div>
+  </section>
+
+  <section class="menyu" id="menyu">
+    <img class="masalliq m-zira" data-chuq="0.8" data-burch="0" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Seeds_of_Cumin.jpg/960px-Seeds_of_Cumin.jpg" alt="" loading="lazy">
+    <div class="menyu-bosh">
+      <h2>To’liq menyu</h2>
+      <p>Narx, vazn va tarkib ochiq yozilgan. Yoqqanini dasturxonga qo’shing, jami o’zi hisoblanadi.</p>
+    </div>
+    <div class="filtr" id="filtr" role="group" aria-label="Menyu filtri"></div>
+    <div class="taomlar" id="taomlar" aria-live="polite"></div>
+  </section>
+
+  <section class="dasturxon" id="dasturxon">
+    <div class="dx-likop" id="dxLikop" data-chuq=".6" aria-hidden="true"></div>
+    <div class="dx-ichi">
+      <div class="dx-chap">
+        <h2>Necha kishisiz?</h2>
+        <p>Sonini ayting, dasturxonni o’zimiz tuzib, jami narxini chiqaramiz. Keyin xohlagancha o’zgartirasiz.</p>
+        <div class="kishi">
+          <button id="kishiKam" aria-label="Bir kishi kam">−</button>
+          <output id="kishi">4</output>
+          <button id="kishiKop" aria-label="Bir kishi ko’p">+</button>
+        </div>
+        <button class="btn qora" id="terib">Dasturxon tuzib ber</button>
+      </div>
+      <div class="chek" id="chek" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="manzil" id="manzil">
+    <div class="manzil-matn">
+      <h2>Bizni topish oson</h2>
+      <address><span data-toliqmanzil></span><br><span data-orientir></span></address>
+      <p class="ish" data-ish></p>
+      <div class="yol">
+        <a class="btn asosiy" data-google target="_blank" rel="noopener">Google Maps’da yo’l</a>
+        <a class="btn hoshiya" data-yandex target="_blank" rel="noopener">Yandex’da yo’l</a>
+        <a class="btn hoshiya" data-tel>Qo’ng’iroq qilish</a>
+      </div>
+      <p class="sharh" id="sharh"></p>
+      <dl id="qulaylik"></dl>
+    </div>
+    <div class="xarita">
+      <div class="xarita-tab" role="group" aria-label="Xarita turi">
+        <button data-xarita="yandex" aria-pressed="true">Yandex</button>
+        <button data-xarita="google" aria-pressed="false">Google</button>
+      </div>
+      <iframe id="xarita" title="Oshxona xaritada" loading="lazy"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="logo" data-nom></p>
+  <p id="namuna" hidden>Bu namunaviy sahifa: nom, narx, manzil va telefon haqiqiy emas.</p>
+  <p id="mualliflar"></p>
+</footer>
+
+<div class="pastki" id="pastki" hidden>
+  <span id="pastkiMatn"></span>
+  <a class="btn asosiy" href="#dasturxon">Ko’rish</a>
+</div>
+
+<script src="malumot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
