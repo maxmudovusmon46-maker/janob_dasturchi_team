@@ -130,6 +130,26 @@
   $$("[data-tel]").forEach((e) => { e.href = "tel:" + S.telefon.replace(/[^\d+]/g, ""); e.textContent = S.telefon; });
   korsat();
 
+  /* ---- Telegram bot ichida ochilganda (Mini App) ---- */
+  if (/tgWebApp(Data|Version|Platform)=/.test(location.hash)) {
+    const s = document.createElement("script");
+    s.src = "https://telegram.org/js/telegram-web-app.js";
+    s.onload = () => {
+      const W = window.Telegram?.WebApp;
+      if (!W) return;
+      W.ready(); W.expand();
+      // eski Telegram versiyalarida bu imkoniyatlar bo'lmasligi mumkin
+      for (const [f, q] of [["setHeaderColor", "#07080b"], ["setBackgroundColor", "#07080b"], ["disableVerticalSwipes"]]) try { W[f]?.(q); } catch {}
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href^="https://t.me/"]');
+        if (!a || e.defaultPrevented) return;
+        e.preventDefault();
+        W.openTelegramLink(a.href); // brauzerga chiqmay, to'g'ri chatni ochadi
+      });
+    };
+    document.head.append(s);
+  }
+
   /* ---- Tartib: yo'l aylantirgan sari yonadi ---- */
   const ol = $("#tartib"), li = [...ol.children];
   const yonsin = () => { const r = ol.getBoundingClientRect(), q = qisq((innerHeight * 0.62 - r.top) / r.height, 0, 1); ol.style.setProperty("--q", tinch ? 1 : q); li.forEach((e) => e.classList.toggle("yondi", tinch || e.getBoundingClientRect().top < innerHeight * 0.62)); $(".top").classList.toggle("pastda", scrollY > 30); };
