@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Massaj kursi</title>
+<meta name="claude:search" content="Massaj kursiga yozilish uchun namunaviy landing sahifa, o’zbek tilida. Odam dastur, usullar va narxni ko’radi, 12 ta shamdan bo’sh joyni yoqib tanlaydi va ariza formasini to’ldiradi. Tungi ko’k va zaytun rang, spa suratlari, palma barglari. Hamma ma’lumot namuna.">
+<meta name="description" content="Massaj kursi: dastur, narx va guruhdagi bo’sh joylar. Joyingizni tanlab, ariza qoldiring.">
+<meta name="theme-color" content="#0d1722">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1722'/%3E%3Cpath d='M16 6c4 5 4 12 0 17-4-5-4-12 0-17zM5 13c5 1 9 5 11 10C10 24 5 20 5 13zM27 13c-5 1-9 5-11 10 6 1 11-3 11-10z' fill='%23ead9b4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#joy">Joy tanlashga o’tish</a>
+
+<header class="top">
+  <nav aria-label="Kurs haqida"><a href="#dastur">Dastur</a><a href="#usul">Usullar</a></nav>
+  <a class="logo" href="#bosh"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 2c8 11 8 25 0 36-8-11-8-25 0-36zM15 9c8 4 13 14 15 28C19 34 12 23 15 9zM49 9c-8 4-13 14-15 28 11-3 18-14 15-28zM2 20c10 0 19 6 25 18C14 40 4 33 2 20zM62 20c-10 0-19 6-25 18 13 2 23-5 25-18z"/></svg><span data-nom></span></a>
+  <nav aria-label="Yozilish"><a href="#narxi">Narx</a><a href="#joy">Joy tanlash</a></nav>
+</header>
+
+<main>
+  <section class="bosh" id="bosh">
+    <div class="bosh-matn">
+      <span class="ghost" aria-hidden="true">Massaj</span>
+      <h1 id="sarlavha"></h1>
+      <p id="izoh"></p>
+      <div class="amal"><a class="btn" href="#joy">Joyimni tanlayman</a><a class="btn ochiq" href="#dastur">Dasturni ko’rish</a></div>
+    </div>
+    <div class="tomchi t-bosh" data-rasm="bosh"></div>
+  </section>
+
+  <section class="dastur" id="dastur">
+    <div class="barg b1" data-chuq=".12"></div>
+    <div class="tomchi t-dastur" data-rasm="dastur"></div>
+    <div class="dastur-matn">
+      <h2 data-soya="Dastur">Dastur</h2>
+      <ol id="oylar"></ol>
+    </div>
+  </section>
+
+  <section class="usul" id="usul">
+    <div class="barg b2" data-chuq=".16"></div>
+    <h2 data-soya="Usullar">Usullar</h2>
+    <ul id="usullar"></ul>
+  </section>
+
+  <section class="narxi" id="narxi">
+    <h2 data-soya="Narx">Narx</h2>
+    <div class="narx-ichi">
+      <div>
+        <p class="narx" id="narx"></p>
+        <p id="narxIzoh"></p>
+        <a class="btn" href="#joy">Joyimni tanlayman</a>
+        <p class="mayda">Ariza bepul. To’lov joyingiz tasdiqlangandan keyin.</p>
+      </div>
+      <dl id="shartlar"></dl>
+    </div>
+  </section>
+
+  <section class="joy" id="joy">
+    <div class="barg b3" data-chuq=".1"></div>
+    <div class="joy-chap">
+      <h2 data-soya="Joylar">O’z shamingizni yoqing</h2>
+      <p id="sanoq"></p>
+      <div class="tokcha">
+        <p class="ismim" id="ismim" aria-hidden="true"></p>
+        <div class="shamlar" id="joylar" role="group" aria-label="Guruhdagi joylar"></div>
+      </div>
+      <p class="xato" id="joyXato" role="alert"></p>
+    </div>
+    <div class="joy-ong">
+      <form id="ariza" novalidate>
+        <h3 id="joyNomi">Joyni tanlang va yozib qoldiring</h3>
+        <p class="maydon"><label for="ism">Ismingiz</label>
+          <input id="ism" name="ism" autocomplete="given-name" maxlength="18" aria-describedby="ismXato">
+          <span class="xato" id="ismXato" role="status"></span></p>
+        <p class="maydon"><label for="tel">Telefon</label>
+          <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" value="+998 " aria-describedby="telXato">
+          <span class="xato" id="telXato" role="status"></span></p>
+        <fieldset><legend id="darajaSavol"></legend><div id="darajalar"></div></fieldset>
+        <input class="tuzoq" name="sayt" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" id="yubor">Joyni band qilish</button>
+        <p class="xato" id="yuborXato" role="alert"></p>
+        <p class="mayda">Ariza bepul. Qo’ng’iroq qilib, joyingizni tasdiqlaymiz.</p>
+      </form>
+      <div id="tayyor" hidden tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="savol" id="savol">
+    <h2 data-soya="Savollar">Savollar</h2>
+    <div id="savollar"></div>
+  </section>
+
+  <section class="aloqa">
+    <a id="telefon"></a>
+    <p id="manzil"></p>
+  </section>
+</main>
+
+<div class="doimiy yoq" id="doimiy"><span data-bosh></span><a class="btn" href="#joy">Joy tanlash</a></div>
+
+<footer>
+  <span data-nom></span>
+  <span id="namuna" hidden>Namuna: nom, narx, sana, ustoz, dastur va band joylar haqiqiy emas.</span>
+  <span>Suratlar: Unsplash</span>
+</footer>
+
+<script src="malumot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

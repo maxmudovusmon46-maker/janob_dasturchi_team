@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kursga yozilish</title>
+<meta name="claude:search" content="Kursga yozilish uchun namunaviy landing sahifa, o’zbek tilida. Odam dastur va narxni ko’radi, 3D platadagi 12 ta chipdan bo’sh joyni tanlaydi va ariza formasini to’ldiradi. Qora fon, olov rangli nur. Hamma ma’lumot namuna.">
+<meta name="description" content="Kurs dasturi, narxi va guruhdagi bo’sh joylar. Joyingizni tanlab, ariza qoldiring.">
+<meta name="theme-color" content="#060403">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140d09'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%23ff5a14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#joy">Joy tanlashga o’tish</a>
+
+<header class="top">
+  <a class="logo" href="#bosh"><i></i><span data-nom></span></a>
+  <nav aria-label="Asosiy">
+    <a href="#dastur">Dastur</a>
+    <a href="#shart">Narx va vaqt</a>
+    <a href="#savol">Savollar</a>
+  </nav>
+  <a class="btn kichik" href="#joy">Joy tanlash</a>
+</header>
+
+<canvas id="uch" aria-hidden="true"></canvas>
+
+<main>
+  <section class="bosh" id="bosh" data-kadr="bosh">
+    <h1 id="sarlavha"></h1>
+    <p id="izoh"></p>
+    <div class="amal">
+      <a class="btn" href="#joy">Joyimni tanlayman</a>
+      <a class="havola" href="#dastur">Dasturni ko’rish</a>
+    </div>
+  </section>
+
+  <div id="dastur"></div>
+
+  <section class="shart" id="shart" data-kadr="shart">
+    <div class="shart-ichi">
+      <h2 id="narx"></h2>
+      <p class="narx-izoh" id="narxIzoh"></p>
+      <dl id="shartlar"></dl>
+      <a class="btn" href="#joy">Joyimni tanlayman</a>
+      <p class="kafolat">Ariza bepul. To’lov joyingiz tasdiqlangandan keyin.</p>
+    </div>
+  </section>
+
+  <section class="joy" id="joy" data-kadr="joy">
+    <div class="joy-ichi">
+      <div class="tanlov" id="tanlov">
+        <h2>O’z joyingizni yoqing</h2>
+        <p id="sanoq"></p>
+        <p class="xato" id="joyXato" role="status"></p>
+      </div>
+      <div class="joylar" id="joylar" role="group" aria-label="Guruhdagi joylar"></div>
+
+      <form class="ariza" id="ariza" novalidate hidden>
+        <h2 id="joyNomi" tabindex="-1"></h2>
+        <p class="maydon"><label for="ism">Ismingiz</label>
+          <input id="ism" name="ism" autocomplete="given-name" maxlength="14" aria-describedby="ismXato">
+          <span class="xato" id="ismXato" role="status"></span></p>
+        <p class="maydon"><label for="tel">Telefon</label>
+          <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" value="+998 " aria-describedby="telXato">
+          <span class="xato" id="telXato" role="status"></span></p>
+        <fieldset><legend id="darajaSavol"></legend><div id="darajalar"></div></fieldset>
+        <input class="tuzoq" name="sayt" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" id="yubor">Joyni band qilish</button>
+        <p class="kafolat">Ariza bepul. Qo’ng’iroq qilib, joyingizni tasdiqlaymiz.</p>
+        <p class="xato" id="yuborXato" role="alert"></p>
+        <button type="button" class="matnli" id="boshqa">Boshqa joy tanlash</button>
+      </form>
+      <div class="ariza" id="tayyor" hidden tabindex="-1"></div>
+    </div>
+  </section>
+
+  <section class="savollar" id="savol">
+    <h2>Savollar</h2>
+    <div id="savollar"></div>
+  </section>
+
+  <section class="aloqa">
+    <p id="manzil"></p>
+    <a id="telefon"></a>
+  </section>
+</main>
+
+<div class="doimiy yoq" id="doimiy"><span data-bosh></span><a class="btn kichik" href="#joy">Joy tanlash</a></div>
+
+<footer>
+  <span data-nom></span>
+  <span id="namuna" hidden>Namuna: nom, narx, sana, ustoz va band joylar haqiqiy emas. Boshqa ko’rinishlar: <span id="turlar"></span></span>
+</footer>
+
+<script src="malumot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="plata.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
