@@ -16,9 +16,11 @@ const TOKEN = () => (process.env.BOT_TOKEN || "").trim();
 const kalit = () => crypto.createHash("sha256").update("usmon.uz:" + TOKEN()).digest("hex");
 
 async function tg(usul, malumot) {
-  const j = await (await fetch(`https://api.telegram.org/bot${TOKEN()}/${usul}`, {
+  const sora = async () => (await fetch(`https://api.telegram.org/bot${TOKEN()}/${usul}`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(malumot || {}),
   })).json();
+  // Aloqa bir lahzaga uzilsa, mijoz xabari yo'qolmasin: yana bir marta urinamiz
+  const j = await sora().catch(() => new Promise((r) => setTimeout(r, 400)).then(sora));
   if (!j.ok) console.error(usul, j.error_code, j.description);
   return j;
 }
